@@ -52,6 +52,7 @@ public class EventTest {
             Arguments.of("moveApplicationToDecided", Event.MOVE_APPLICATION_TO_DECIDED.toString()),
             Arguments.of("nocRequest", Event.NOC_REQUEST.toString()),
             Arguments.of("nocRequestBail", Event.NOC_REQUEST_BAIL.toString()),
+            Arguments.of("recordAttendeesAndDuration", Event.RECORD_ATTENDEES_AND_DURATION.toString()),
             Arguments.of("recordTheDecision", Event.RECORD_THE_DECISION.toString()),
             Arguments.of("removeBailLegalRepresentative", Event.REMOVE_BAIL_LEGAL_REPRESENTATIVE.toString()),
             Arguments.of("sendBailDirection", Event.SEND_BAIL_DIRECTION.toString()),
