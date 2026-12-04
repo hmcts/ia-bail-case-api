@@ -122,6 +122,7 @@ security:
       - "startApplication"
       - "submitApplication"
       - "recordTheDecision"
+      - "recordAttendeesAndDuration"
       - "addCaseNote"
       - "sendBailDirection"
       - "changeBailDirectionDueDate"
@@ -170,6 +171,7 @@ security:
       - "saveNotificationsToDataBail"
     caseworker-ia-iacjudge:
       - "recordTheDecision"
+      - "recordAttendeesAndDuration"
       - "addCaseNote"
       - "sendBailDirection"
       - "changeBailDirectionDueDate"
@@ -205,6 +207,12 @@ notificationsApi:
   endpoint: ${IA_CASE_NOTIFICATIONS_API_URL:http://127.0.0.1:8093}
   aboutToSubmitPath: "/bail/ccdAboutToSubmit"
   ccdSubmittedPath: "/bail/ccdSubmitted"
+
+hearingsApi:
+  endpoint: ${IA_HEARINGS_API_URL:http://127.0.0.1:8100}
+  aboutToStartPath: "/bail/ccdAboutToStart"
+  midEventPath: "/bail/ccdMidEvent"
+  aboutToSubmitPath: "/bail/ccdAboutToSubmit"
 
 
 feign:
