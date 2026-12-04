@@ -122,6 +122,7 @@ security:
       - "startApplication"
       - "submitApplication"
       - "recordTheDecision"
+      - "recordAttendeesAndDuration"
       - "addCaseNote"
       - "sendBailDirection"
       - "changeBailDirectionDueDate"
@@ -170,6 +171,7 @@ security:
       - "saveNotificationsToDataBail"
     caseworker-ia-iacjudge:
       - "recordTheDecision"
+      - "recordAttendeesAndDuration"
       - "addCaseNote"
       - "sendBailDirection"
       - "changeBailDirectionDueDate"

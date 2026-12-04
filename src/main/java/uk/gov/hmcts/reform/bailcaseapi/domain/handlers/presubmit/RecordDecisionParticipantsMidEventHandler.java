@@ -53,7 +53,7 @@ public class RecordDecisionParticipantsMidEventHandler implements PreSubmitCallb
         requireNonNull(callback, "callback must not be null");
 
         return callbackStage == PreSubmitCallbackStage.MID_EVENT
-               && callback.getEvent() == Event.RECORD_THE_DECISION
+               && callback.getEvent() == Event.RECORD_ATTENDEES_AND_DURATION
                && Objects.equals(callback.getPageId(), TIMES_PAGE_ID);
     }
 

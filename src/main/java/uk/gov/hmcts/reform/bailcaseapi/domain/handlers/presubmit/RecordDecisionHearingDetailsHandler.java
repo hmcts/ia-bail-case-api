@@ -29,7 +29,7 @@ public class RecordDecisionHearingDetailsHandler implements PreSubmitCallbackHan
         requireNonNull(callback, "callback must not be null");
 
         return callbackStage == PreSubmitCallbackStage.ABOUT_TO_SUBMIT
-               && callback.getEvent() == Event.RECORD_THE_DECISION;
+               && callback.getEvent() == Event.RECORD_ATTENDEES_AND_DURATION;
     }
 
     @Override
