@@ -61,7 +61,7 @@ class RecordDecisionParticipantsMidEventHandlerTest {
 
     @BeforeEach
     void setUp() {
-        when(callback.getEvent()).thenReturn(Event.RECORD_THE_DECISION);
+        when(callback.getEvent()).thenReturn(Event.RECORD_ATTENDEES_AND_DURATION);
         when(callback.getPageId()).thenReturn(RecordDecisionParticipantsMidEventHandler.TIMES_PAGE_ID);
         when(iaHearingsApiService.midEvent(callback)).thenReturn(fromHearingsApi);
 
@@ -127,16 +127,16 @@ class RecordDecisionParticipantsMidEventHandlerTest {
     }
 
     @Test
-    void should_only_handle_the_times_page_of_record_the_decision() {
+    void should_only_handle_the_times_page_of_record_attendees_and_duration() {
         for (Event event : Event.values()) {
             when(callback.getEvent()).thenReturn(event);
             for (PreSubmitCallbackStage stage : PreSubmitCallbackStage.values()) {
-                boolean expected = event == Event.RECORD_THE_DECISION && stage == MID_EVENT;
+                boolean expected = event == Event.RECORD_ATTENDEES_AND_DURATION && stage == MID_EVENT;
                 assertEquals(expected, handler.canHandle(stage, callback));
             }
         }
 
-        when(callback.getEvent()).thenReturn(Event.RECORD_THE_DECISION);
+        when(callback.getEvent()).thenReturn(Event.RECORD_ATTENDEES_AND_DURATION);
         when(callback.getPageId()).thenReturn("selectHearingRecordAttendeesAndDuration");
         assertFalse(handler.canHandle(MID_EVENT, callback));
         assertThatThrownBy(() -> handler.handle(MID_EVENT, callback))

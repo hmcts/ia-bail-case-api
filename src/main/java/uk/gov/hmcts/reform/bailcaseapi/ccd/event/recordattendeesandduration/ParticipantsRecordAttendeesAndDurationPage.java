@@ -1,4 +1,4 @@
-package uk.gov.hmcts.reform.bailcaseapi.ccd.event.recordthedecision;
+package uk.gov.hmcts.reform.bailcaseapi.ccd.event.recordattendeesandduration;
 
 import uk.gov.hmcts.ccd.sdk.api.Event;
 import uk.gov.hmcts.ccd.sdk.api.FieldCollection;

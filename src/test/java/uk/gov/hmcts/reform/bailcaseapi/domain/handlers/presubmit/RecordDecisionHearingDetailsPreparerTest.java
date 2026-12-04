@@ -48,7 +48,7 @@ class RecordDecisionHearingDetailsPreparerTest {
     @BeforeEach
     void setUp() {
         when(callback.getCaseDetails()).thenReturn(caseDetails);
-        when(callback.getEvent()).thenReturn(Event.RECORD_THE_DECISION);
+        when(callback.getEvent()).thenReturn(Event.RECORD_ATTENDEES_AND_DURATION);
         when(caseDetails.getCaseData()).thenReturn(bailCase);
         bailCase.write(JUDGE_DETAILS_NAME, "Judge Judy");
 
@@ -118,11 +118,11 @@ class RecordDecisionHearingDetailsPreparerTest {
     }
 
     @Test
-    void should_only_handle_about_to_start_of_record_the_decision() {
+    void should_only_handle_about_to_start_of_record_attendees_and_duration() {
         for (Event event : Event.values()) {
             when(callback.getEvent()).thenReturn(event);
             for (PreSubmitCallbackStage stage : PreSubmitCallbackStage.values()) {
-                boolean expected = event == Event.RECORD_THE_DECISION && stage == ABOUT_TO_START;
+                boolean expected = event == Event.RECORD_ATTENDEES_AND_DURATION && stage == ABOUT_TO_START;
                 assertEquals(expected, preparer.canHandle(stage, callback));
             }
         }

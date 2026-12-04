@@ -213,7 +213,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.""",
+                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {AdmofficerRAccess.class})
     private String progress_hearingCompleteAdminGranted;
@@ -232,7 +234,9 @@ public class Progress {
                             
                             * [Relist the case](/cases/case-details/${[CASE_REFERENCE]}/hearings)
                             
-                            * [Send a direction](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/sendBailDirection)""",
+                            * [Send a direction](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/sendBailDirection)
+
+                            * [Record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration)""",
             typeOverride = FieldType.Label,
             access = {AdmofficerRAccess.class})
     private String progress_hearingCompleteAdminConditionalGrant;
@@ -245,7 +249,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.""",
+                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {AdmofficerRAccess.class})
     private String progress_hearingCompleteAdminRefused;
@@ -284,7 +290,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).""",
+                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {IacjudgeRAccess.class})
     private String progress_hearingCompleteJudgeGranted;
@@ -325,7 +333,9 @@ public class Progress {
                             
                             The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).
                             
-                            Depending on the circumstance of the application, you can [send a direction](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/sendBailDirection).""",
+                            Depending on the circumstance of the application, you can [send a direction](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/sendBailDirection).
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {IacjudgeRAccess.class})
     private String progress_hearingCompleteJudgeConditionalGrant;
@@ -351,7 +361,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).""",
+                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {IacjudgeRAccess.class})
     private String progress_hearingCompleteJudgeRefused;
@@ -429,7 +441,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.""",
+                            The application has been decided. Download the decision notice from the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents) and distribute to anyone who needs to sign it. [Upload the signed decision notice](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/uploadSignedDecisionNotice) when it is ready.
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {NoGrantsAccess.class})
     private String progress_hearingCompleteAdminRefusedIma;
@@ -455,7 +469,9 @@ public class Progress {
                             
                             ## Do this next
                             
-                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).""",
+                            The application has been decided. The decision notice is available in the [documents tab](/case/IA/Bail/${[CASE_REFERENCE]}#Documents).
+
+                            You can also [record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration) for the hearing.""",
             typeOverride = FieldType.Label,
             access = {NoGrantsAccess.class})
     private String progress_hearingCompleteJudgeRefusedIma;
@@ -512,7 +528,9 @@ public class Progress {
                             
                             * [Record a new decision](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordTheDecision)
                             
-                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)""",
+                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)
+
+                            * [Record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration)""",
             typeOverride = FieldType.Label,
             access = {IacjudgeRAccess.class})
     private String progress_applicationDecidedJudgeConditionalGrantRelisted;
@@ -617,7 +635,9 @@ public class Progress {
                             
                             * [Record a new decision](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordTheDecision)
                             
-                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)""",
+                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)
+
+                            * [Record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration)""",
             typeOverride = FieldType.Label,
             access = {AdmofficerRAccess.class})
     private String progress_applicationDecidedAdminConditionalGrant;
@@ -640,7 +660,9 @@ public class Progress {
                             
                             * [Record a new decision](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordTheDecision)
                             
-                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)""",
+                            * [Move the application to decided](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/moveApplicationToDecided)
+
+                            * [Record attendees and duration](/case/IA/Bail/${[CASE_REFERENCE]}/trigger/recordAttendeesAndDuration)""",
             typeOverride = FieldType.Label,
             access = {AdmofficerRAccess.class})
     private String progress_applicationDecidedAdminConditionalGrantRelisted;

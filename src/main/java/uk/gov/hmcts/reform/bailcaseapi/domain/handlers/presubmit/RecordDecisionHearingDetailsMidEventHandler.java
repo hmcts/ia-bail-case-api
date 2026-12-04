@@ -40,7 +40,7 @@ public class RecordDecisionHearingDetailsMidEventHandler implements PreSubmitCal
         requireNonNull(callback, "callback must not be null");
 
         return callbackStage == PreSubmitCallbackStage.MID_EVENT
-               && callback.getEvent() == Event.RECORD_THE_DECISION
+               && callback.getEvent() == Event.RECORD_ATTENDEES_AND_DURATION
                && Objects.equals(callback.getPageId(), HearingDetailsFields.SELECT_HEARING_PAGE_ID);
     }
 
