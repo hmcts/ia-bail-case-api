@@ -35,7 +35,6 @@ public class RecordAttendeesAndDuration implements CCDConfig<CaseData, State, Us
             .aboutToStartCallback("${CCD_DEF_BAIL_URL}/bail/ccdAboutToStart", 5, 5, 5, 5)
             .aboutToSubmitCallback("${CCD_DEF_BAIL_URL}/bail/ccdAboutToSubmit", 5, 5, 5, 5)
             .explicitGrants()
-            .grant(Permission.CRU, UserRole.CASEWORKER_IA_IACJUDGE)
             .grant(Permission.CRUD, UserRole.CASEWORKER_IA_ADMOFFICER)
             .fields();
         SelectHearingRecordAttendeesAndDurationPage.apply(fields);
