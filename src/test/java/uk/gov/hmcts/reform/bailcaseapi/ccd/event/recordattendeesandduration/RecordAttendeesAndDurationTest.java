@@ -45,9 +45,15 @@ class RecordAttendeesAndDurationTest {
     }
 
     @Test
-    void should_be_available_in_the_decision_states_only() {
+    void should_be_available_from_submission_until_the_application_has_ended() {
         verify(eventTypeBuilder).forStates(
-            State.unsignedDecision, State.decisionConditionalBail, State.decisionDecided);
+            State.applicationSubmitted,
+            State.bailSummaryUploaded,
+            State.unsignedDecision,
+            State.decisionConditionalBail,
+            State.decisionDecided,
+            State.applicationEnded
+        );
         verify(eventTypeBuilder, never()).forStateTransition(any(State.class), any(State.class));
     }
 

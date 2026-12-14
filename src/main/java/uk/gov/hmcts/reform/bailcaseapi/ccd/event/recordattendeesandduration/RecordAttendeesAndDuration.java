@@ -26,7 +26,14 @@ public class RecordAttendeesAndDuration implements CCDConfig<CaseData, State, Us
     @Override
     public void configure(ConfigBuilder<CaseData, State, UserRole> builder) {
         var fields = builder.event(RECORD_ATTENDEES_AND_DURATION)
-            .forStates(State.unsignedDecision, State.decisionConditionalBail, State.decisionDecided)
+            .forStates(
+                State.applicationSubmitted,
+                State.bailSummaryUploaded,
+                State.unsignedDecision,
+                State.decisionConditionalBail,
+                State.decisionDecided,
+                State.applicationEnded
+            )
             .name("Record attendees and duration")
             .description("Record attendees and duration event")
             .displayOrder(31)
