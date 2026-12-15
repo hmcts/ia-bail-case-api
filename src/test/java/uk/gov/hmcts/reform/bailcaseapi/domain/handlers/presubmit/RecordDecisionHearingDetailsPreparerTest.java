@@ -3,6 +3,7 @@ package uk.gov.hmcts.reform.bailcaseapi.domain.handlers.presubmit;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 import static uk.gov.hmcts.reform.bailcaseapi.domain.entities.BailCaseFieldDefinition.ATTENDEES_AND_DURATION_HEARING;
 import static uk.gov.hmcts.reform.bailcaseapi.domain.entities.BailCaseFieldDefinition.ATTENDEES_AND_DURATION_HEARINGS_AVAILABLE;
@@ -12,6 +13,7 @@ import static uk.gov.hmcts.reform.bailcaseapi.domain.entities.BailCaseFieldDefin
 import static uk.gov.hmcts.reform.bailcaseapi.domain.entities.ccd.callback.PreSubmitCallbackStage.ABOUT_TO_START;
 
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -71,10 +73,11 @@ class RecordDecisionHearingDetailsPreparerTest {
             YesOrNo.YES,
             response.getData().read(ATTENDEES_AND_DURATION_HEARINGS_AVAILABLE, YesOrNo.class).orElseThrow()
         );
+        assertTrue(response.getErrors().isEmpty());
     }
 
     @Test
-    void should_mark_hearings_as_unavailable_when_there_are_none() {
+    void should_return_an_error_when_there_are_no_hearings() {
         BailCase fromHearingsApi = new BailCase();
         fromHearingsApi.write(ATTENDEES_AND_DURATION_HEARING, new DynamicList(new Value("", ""), List.of()));
         when(iaHearingsApiService.aboutToStart(callback)).thenReturn(fromHearingsApi);
@@ -85,10 +88,11 @@ class RecordDecisionHearingDetailsPreparerTest {
             YesOrNo.NO,
             response.getData().read(ATTENDEES_AND_DURATION_HEARINGS_AVAILABLE, YesOrNo.class).orElseThrow()
         );
+        assertEquals(Set.of(RecordDecisionHearingDetailsPreparer.NO_HEARINGS_ERROR), response.getErrors());
     }
 
     @Test
-    void should_still_start_the_event_when_ia_hearings_api_fails() {
+    void should_return_an_error_and_keep_the_case_data_when_ia_hearings_api_fails() {
         when(iaHearingsApiService.aboutToStart(callback))
             .thenThrow(new BailCaseServiceResponseException("failed", new RuntimeException()));
 
@@ -100,6 +104,7 @@ class RecordDecisionHearingDetailsPreparerTest {
             response.getData().read(ATTENDEES_AND_DURATION_HEARINGS_AVAILABLE, YesOrNo.class).orElseThrow()
         );
         assertEquals("Judge Judy", response.getData().read(JUDGE_DETAILS_NAME, String.class).orElseThrow());
+        assertEquals(Set.of(RecordDecisionHearingDetailsPreparer.NO_HEARINGS_ERROR), response.getErrors());
     }
 
     @Test

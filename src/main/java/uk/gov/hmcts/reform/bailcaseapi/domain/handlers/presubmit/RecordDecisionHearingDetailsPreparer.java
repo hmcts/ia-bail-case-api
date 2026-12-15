@@ -24,6 +24,10 @@ import uk.gov.hmcts.reform.bailcaseapi.infrastructure.clients.BailCaseServiceRes
 @RequiredArgsConstructor
 public class RecordDecisionHearingDetailsPreparer implements PreSubmitCallbackHandler<BailCase> {
 
+    static final String NO_HEARINGS_ERROR =
+        "There are no hearings to record attendees and duration for. "
+        + "You can do this once the hearing has taken place.";
+
     private final IaHearingsApiService iaHearingsApiService;
 
     @Override
@@ -59,6 +63,11 @@ public class RecordDecisionHearingDetailsPreparer implements PreSubmitCallbackHa
             .orElse(false);
         bailCase.write(ATTENDEES_AND_DURATION_HEARINGS_AVAILABLE, hearingsAvailable ? YesOrNo.YES : YesOrNo.NO);
 
-        return new PreSubmitCallbackResponse<>(bailCase);
+        PreSubmitCallbackResponse<BailCase> response = new PreSubmitCallbackResponse<>(bailCase);
+        if (!hearingsAvailable) {
+            // every page of the event depends on a hearing, so the event cannot start without one
+            response.addError(NO_HEARINGS_ERROR);
+        }
+        return response;
     }
 }
