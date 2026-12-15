@@ -23,7 +23,7 @@ public final class ParticipantsRecordAttendeesAndDurationPage {
                     .mandatory(HearingParticipant::getLastName)
                     .readonly(HearingParticipant::getRoleLabel)
                     .mandatory(HearingParticipant::getRole)
-                    .optional(HearingParticipant::getRepresentedParty)
+                    .mandatory(HearingParticipant::getRepresentedParty)
                     .mandatory(HearingParticipant::getAttendanceType)
                     .optional(HearingParticipant::getOrganisation)
                     .readonly(HearingParticipant::getPartyId)
