@@ -27,6 +27,7 @@ public enum Event {
     MOVE_APPLICATION_TO_DECIDED("moveApplicationToDecided"),
     NOC_REQUEST("nocRequest"),
     NOC_REQUEST_BAIL("nocRequestBail"),
+    RECORD_ATTENDEES_AND_DURATION("recordAttendeesAndDuration"),
     RECORD_THE_DECISION("recordTheDecision"),
     REMOVE_BAIL_LEGAL_REPRESENTATIVE("removeBailLegalRepresentative"),
     SEND_BAIL_DIRECTION("sendBailDirection"),
