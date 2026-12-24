@@ -75,8 +75,10 @@ public class BailApplicationSubmittedConfirmation implements PostSubmitCallbackH
             );
 
             ccdCaseAssignment.assignAccessToCase(callback);
-            // TODO: uncomment revokeAccessToCase
-            // ccdCaseAssignment.revokeAccessToCase(callback, organisationIdentifier);
+            // CCD gives the creating user [CREATOR]. Leaving it in place lets them keep access to the case
+            // after a notice of change, stop representing or remove representation, which only remove
+            // [LEGALREPRESENTATIVE].
+            ccdCaseAssignment.revokeAccessToCase(callback, organisationIdentifier);
         }
         return postSubmitResponse;
     }
